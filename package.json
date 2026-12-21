@@ -63,8 +63,8 @@
     "prepare": "vp config"
   },
   "devDependencies": {
-    "@qwik.dev/core": "https://pkg.pr.new/QwikDev/qwik/@qwik.dev/core@8785",
-    "@qwik.dev/router": "https://pkg.pr.new/QwikDev/qwik/@qwik.dev/router@8785",
+    "@qwik.dev/core": "2.0.0-rc.6",
+    "@qwik.dev/router": "2.0.0-rc.6",
     "@types/bun": "*",
     "globals": "^17.7.0",
     "lucide": "^1.25.0",
