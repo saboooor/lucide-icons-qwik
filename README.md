@@ -56,29 +56,28 @@ bun add lucide-icons-qwik
 
 #### Include
 
-You can import the icon(s) you need as usual:
+For smaller client builds, import each icon directly. The Qwik v2 optimizer can emit chunks for unused icons when it processes the package root.
+
+```ts
+import AlarmClockCheck from 'lucide-icons-qwik/icons/AlarmClockCheck';
+```
+
+The package root also supports named imports and namespace imports.
 
 ```ts
 import { ThumbsUp } from 'lucide-icons-qwik';
 ```
 
-or import them all at once:
+```tsx
+import { component$ } from '@qwik.dev/core';
+import * as Icons from 'lucide-icons-qwik';
 
-```ts
-import * as Icons from "lucide-icons-qwik";
-
-export const App = component$(() => {
-  return <div>
+export const App = component$(() => (
+  <div>
     <Icons.ThumbsUp />
     <Icons.BatteryCharging />
-  </div>;
-});
-```
-
-For smaller client builds, import the icons you use from their individual paths. The Qwik v2 optimizer can emit chunks for unused icons when it processes the package root.
-
-```ts
-import AlarmClockCheck from 'lucide-icons-qwik/icons/AlarmClockCheck';
+  </div>
+));
 ```
 
 Upstream aliases such as `AlarmClockCheck` and `AlarmCheck` share one component and the same Lucide CSS class. Both `InfinityIcon` and `Infinity` work. Use `InfinityIcon` to avoid shadowing the JavaScript global.
@@ -87,11 +86,11 @@ This release uses Qwik v2. Install a compatible `@qwik.dev/core` peer in your ap
 
 #### Props
 
-`IconProps` is based on Qwik’s `SVGProps<SVGSVGElement>`. Use the numeric `size` prop to set both dimensions. A string `class` adds to the built-in Lucide classes. The SVG also receives attributes such as `role`, `aria-label`, `style`, and `onClick$`.
+`IconProps` is based on Qwik’s `SVGProps<SVGSVGElement>`. Set both dimensions with a number or an SVG length such as `size="1em"`. Qwik class lists, including arrays and conditional class objects, extend the built-in Lucide classes. The SVG also receives attributes such as `role`, `aria-label`, `style`, and `onClick$`.
 
 | Lucide prop      | Type or values                       | SVG attribute        | Default        |
 | ---------------- | ------------------------------------ | -------------------- | -------------- |
-| `size`           | number                               | `width` and `height` | `24`           |
+| `size`           | number or string                     | `width` and `height` | `24`           |
 | `color`          | string                               | `stroke`             | `currentColor` |
 | `strokeWidth`    | number                               | `stroke-width`       | `2`            |
 | `strokeLinecap`  | `round`, `butt`, `square`, `inherit` | `stroke-linecap`     | `round`        |
@@ -116,6 +115,19 @@ export const Favorite = component$(() => (
   />
 ));
 ```
+
+Use `title` and `description` to render SVG `<title>` and `<desc>` elements before the icon paths. For a decorative icon, use `aria-hidden="true"`.
+
+```tsx
+<Heart
+  role="img"
+  size="1em"
+  title="Favorite"
+  description="Saved to your list"
+/>
+```
+
+You can also nest SVG elements such as `<defs>` inside an icon. For icons that mount or switch on the client, prefer the text props above. Qwik 2.0.0-rc.6 can drop text in slotted elements during client-side mounting.
 
 ## Local development
 

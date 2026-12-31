@@ -23,7 +23,9 @@
     "url": "https://github.com/saboooor/lucide-icons-qwik.git"
   },
   "files": [
-    "lib"
+    "lib/**/*.js",
+    "lib/**/*.mjs",
+    "lib/**/*.d.ts"
   ],
   "type": "module",
   "sideEffects": false,
