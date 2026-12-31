@@ -1,8 +1,6 @@
-import { BaseIcon, type IconProps } from '../base-icon.js';
 import { component$ } from '@qwik.dev/core';
+import { renderIcon, type IconProps } from '../render-icon.js';
 {{DOCS}}
-export default component$((props: IconProps) => {
-  return <BaseIcon name="{{ICON_NAME}}" {...props}>
-    {{CONTENT}}
-  </BaseIcon>;
-});
+export default component$((props: IconProps) =>
+  renderIcon('{{ICON_NAME}}', props, {{CONTENT}})
+);

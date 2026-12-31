@@ -21,7 +21,7 @@ function render(name: string, icon: IconNode) {
         .join(' ');
       return `<${tag} ${attrs}/>`;
     })
-    .join('');
+    .join(', ');
   const docs = deprecated.has(name)
     ? '/** @deprecated Brand icons are deprecated in Lucide. Use https://simpleicons.org instead. */'
     : '';
