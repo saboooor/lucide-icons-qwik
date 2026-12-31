@@ -75,21 +75,53 @@ export const App = component$(() => {
 });
 ```
 
-#### Props
-
-Lucide `Icon` component have these optional `props`:
+For smaller client builds, import the icons you use from their individual paths. The Qwik v2 optimizer can emit chunks for unused icons when it processes the package root.
 
 ```ts
-export interface IconProps extends QwikDOMAttributes {
-  size?: number; // default: 24
-  color?: string; // default: "currentColor"
-  strokeWidth?: number; // default: 2
-  strokeLinecap?: 'round' | 'butt' | 'square' | 'inherit' | undefined; // default: "round"
-  strokeLinejoin?: 'round' | 'inherit' | 'miter' | 'bevel' | undefined; // default: "round"
-}
+import AlarmClockCheck from 'lucide-icons-qwik/icons/AlarmClockCheck';
 ```
 
-Notice that `IconProps` extends `QwikDOMAttributes` so `Icon` component also have attributes like `class`, `onClick$`, `key`, etc.
+Upstream aliases such as `AlarmClockCheck` and `AlarmCheck` share one component and the same Lucide CSS class. Both `InfinityIcon` and `Infinity` work. Use `InfinityIcon` to avoid shadowing the JavaScript global.
+
+This release uses Qwik v2. Install a compatible `@qwik.dev/core` peer in your app. CommonJS consumers need a Node release with synchronous ESM support (Node 20.19+, 22.12+ or a newer LTS).
+
+#### Props
+
+`IconProps` is based on Qwik’s `SVGProps<SVGSVGElement>`. Use the numeric `size` prop to set both dimensions. A string `class` adds to the built-in Lucide classes. The SVG also receives attributes such as `role`, `aria-label`, `style`, and `onClick$`.
+
+| Lucide prop      | Type or values                       | SVG attribute        | Default        |
+| ---------------- | ------------------------------------ | -------------------- | -------------- |
+| `size`           | number                               | `width` and `height` | `24`           |
+| `color`          | string                               | `stroke`             | `currentColor` |
+| `strokeWidth`    | number                               | `stroke-width`       | `2`            |
+| `strokeLinecap`  | `round`, `butt`, `square`, `inherit` | `stroke-linecap`     | `round`        |
+| `strokeLinejoin` | `round`, `miter`, `bevel`, `inherit` | `stroke-linejoin`    | `round`        |
+
+You can use the native SVG stroke attributes directly. If you supply both forms, the Lucide prop takes priority in either order. An omitted or `undefined` Lucide prop falls back to the SVG value, then the default. A stroke width of `0` stays zero.
+
+`fill` defaults to `none` and `viewBox` defaults to `0 0 24 24`. CSS rules and inline styles can override the fill and stroke attributes.
+
+```tsx
+import { component$ } from '@qwik.dev/core';
+import Heart from 'lucide-icons-qwik/icons/Heart';
+
+export const Favorite = component$(() => (
+  <Heart
+    size={32}
+    fill="tomato"
+    stroke="maroon"
+    stroke-width="1.5"
+    role="img"
+    aria-label="Favorite"
+  />
+));
+```
+
+## Local development
+
+Run `vp install`, then `vp run build` to generate the icons and their declarations. Run `vp check` and `vp test run` to verify changes.
+
+After updating the upstream package, `vp run build.icons` refreshes the generated modules and the exact alias paths in `package.json`. Keep the manifest changes with the dependency update. The generated source files stay outside version control.
 
 ## Community
 

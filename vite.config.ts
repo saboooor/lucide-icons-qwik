@@ -4,11 +4,7 @@ import { defineConfig, type UserConfig, lazyPlugins } from "vite-plus";
 import pkg from "./package.json";
 import { lint, fmt } from "./vite.lint";
 
-const { dependencies = {}, peerDependencies = {} } = pkg as any;
-const makeRegex = (dep: string) => new RegExp(`^${dep}(/.*)?$`);
-const excludeAll = (obj: Record<string, unknown>) => Object.keys(obj).map(makeRegex);
-
-export default defineConfig((): UserConfig => {
+export default defineConfig(({ mode }): UserConfig => {
   return {
     staged: {
       "*": "vp check --fix"
@@ -22,10 +18,10 @@ export default defineConfig((): UserConfig => {
       target: "es2020",
       lib: {
         entry: "./src/index",
-        formats: ["es", "cjs"] as const,
-        // This adds .qwik so all files are processed by the optimizer
-        fileName: (format, entryName) =>
-          `${entryName}.qwik.${format === "es" ? "mjs" : "cjs"}`,
+        formats: ["es"] as const,
+        // Qwik v2 is ESM-only. Node's require(esm) can load the same modules.
+        fileName: (_, name) =>
+          name.endsWith(".qwik") ? `${name}.js` : `${name}.qwik.mjs`,
       },
       rollupOptions: {
         output: {
@@ -33,13 +29,14 @@ export default defineConfig((): UserConfig => {
           preserveModulesRoot: "src",
         },
         // externalize deps that shouldn't be bundled into the library
-        external: [
-          /^node:.*/,
-          ...excludeAll(dependencies),
-          ...excludeAll(peerDependencies),
-        ],
+        external: [/^node:/, ...Object.keys(pkg.peerDependencies)],
       },
     },
-    plugins: lazyPlugins(() => [qwikVite(), qwikRouter()]),
+    plugins:
+      mode === "test"
+        ? [qwikVite()]
+        : lazyPlugins(() =>
+            mode === "lib" ? [qwikVite()] : [qwikVite(), qwikRouter()]
+          ),
   }
 });

@@ -1,4 +1,4 @@
-import { BaseIcon, IconProps } from '{{BASE_ICON_REL_PATH}}';
+import { BaseIcon, type IconProps } from '../base-icon.js';
 import { component$ } from '@qwik.dev/core';
 {{DOCS}}
 export default component$((props: IconProps) => {

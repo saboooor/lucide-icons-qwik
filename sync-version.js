@@ -1,15 +1,22 @@
-import fs from 'fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
-const iconPkg = JSON.parse(
-  fs.readFileSync('node_modules/lucide/package.json', 'utf8')
-);
-const frameworkPkgPath = './package.json';
-const frameworkPkg = JSON.parse(fs.readFileSync(frameworkPkgPath, 'utf8'));
+/** @param {string} file */
+function readPackage(file) {
+  /** @type {unknown} */
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  if (
+    !data ||
+    typeof data !== 'object' ||
+    !('version' in data) ||
+    typeof data.version !== 'string'
+  ) {
+    throw new Error(`Missing version in ${file}`);
+  }
+  return { ...data, version: data.version };
+}
 
-frameworkPkg.version = `${iconPkg.version}-0`;
-
-fs.writeFileSync(
-  frameworkPkgPath,
-  JSON.stringify(frameworkPkg, null, 2) + '\n'
-);
-console.log(`Synced version to ${iconPkg.version}-0`);
+const { version } = readPackage('node_modules/lucide/package.json');
+const pkg = readPackage('package.json');
+pkg.version = `${version}-0`;
+writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+console.log(`Synced version to ${pkg.version}`);

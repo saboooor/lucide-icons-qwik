@@ -20,6 +20,9 @@
         "vite-tsconfig-paths": "^6.1.1",
         "yargs": "^18.0.0",
       },
+      "peerDependencies": {
+        "@qwik.dev/core": "^2.0.0-rc.6",
+      },
     },
   },
   "overrides": {
